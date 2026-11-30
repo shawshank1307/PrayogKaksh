@@ -4,11 +4,16 @@
 
 ---
 
-## 1. Executive Summary
+## 1. Executive Summary & Core Motive
 
-Across India, over **250,000+ secondary and higher-secondary schools** (CBSE, ICSE, and State Boards) face a structural science-education bottleneck: **curriculum mandates hands-on practicals and internal assessment records (20–30 marks)**, yet most schools lack sufficient lab equipment, safe chemical consumables, lab technicians, or low-ratio bench time.
+Across India, over **250,000+ secondary and higher-secondary schools** (CBSE, ICSE, and State Boards) face a structural science-education bottleneck: **schools often do not have physical laboratories, working instruments, or safe chemical consumables available**, yet curriculum mandates hands-on practicals and internal assessment records (20–30 marks).
 
-**PrayogKaksh** (`प्रयोगकक्ष`) is a lightweight, bilingual (**English + हिन्दी**), offline-first virtual laboratory app built with **React Native, Expo, TypeScript, and native SVG simulation engines**.
+**PrayogKaksh** (`प्रयोगकक्ष`) solves this on **one budget-friendly platform** built with **React Native, Expo, TypeScript, and native SVG animation engines**:
+- **Budget-Friendly Unified Platform:** Conduct Physics, Chemistry, Biology, and Mathematics experiments on a single affordable app without ₹5–15 Lakh physical lab capex.
+- **Interactive Animations:** Real-time animated simulations (swinging pendulum SHM, live circuit glow & needle deflection, indicator color reactions) make abstract concepts visual instead of dry textbook text.
+- **Step-by-Step Guided Tutorials:** Bilingual (**English + हिन्दी**) guided walkthroughs covering apparatus setup, calibration, safety, and procedure inside every experiment.
+- **Verifiable Completion Certificates:** Students earn digital **Certificates of Lab Completion** alongside formatted **Practical File Records** after completing experiments and viva quizzes.
+- **Dual Monetization (Tool Kits + Subscriptions):** Earn through **Physical DIY Tool Kits** (hardware/apparatus boxes paired with QR unlock codes) and **Tiered Subscriptions** that give students and schools access to more experiments, tutorials, and certificates.
 
 This case study solves the two biggest questions every school principal, EdTech buyer, and investor asks:
 1. **Why will schools buy and adopt PrayogKaksh over free alternatives like PhET, OLabs, or generic video apps?**
@@ -51,25 +56,23 @@ Principals reject pitches that claim *"replace your physical lab."* Instead, Pra
 
 ## 4. Business Model & Revenue Engine (How We Earn Money)
 
-PrayogKaksh uses a **B2B-first, zero-cloud-tax monetization stack** designed for Indian unit economics:
+PrayogKaksh uses a **Subscription + Physical Tool Kit + B2B School Licensing** stack designed for Indian unit economics:
 
-### Tier 1: B2B School Annual Licensing (**~75% of Revenue**)
-* **Starter School (`₹18,000 / year` — up to 300 students, ~₹60/student/yr):**
-  * Offline school APK / iOS deployment + Campus License Code (`PK-SCHOOL-YYYY`).
-  * Full bilingual (English + हिन्दी) access to all interactive simulators & viva quizzes.
-  * Student Practical Record Export for teacher submission.
-* **Campus Pro (`₹45,000 / year` — unlimited students Classes 6–12):**
-  * Everything in Starter + custom school header & faculty verification ID on exported Practical Records.
-  * Teacher Observation Rubric Pack (PDF + CSV/JSON batch export in Phase 2).
-  * Onboarding workshop for science faculty + priority syllabus mapping.
+### Stream 1: Subscription Plans — Unlock More Experiments, Tutorials & Certificates (**~55% of Revenue**)
+* **Starter Free Tier (`₹0`):** 4 core experiments, basic interactive simulations, and the bilingual FAQ assistant (builds school & student trust).
+* **Student Pro Subscription (`₹99 / month` or `₹299 / year` via UPI):** Unlocks **access to the full experiment library** (13+ scaling to 50+ NCERT labs), step-by-step guided tutorials, interactive animations, unlimited Practical File exports, and official **Completion Certificates**.
+* **School Starter Plan (`₹18,000 / year` — up to 300 students, ~₹60/student/yr):** Offline school deployment + Campus Code (`PK-CBSE-YYYY`) unlocking all experiments, tutorials, and certificates for every student.
+* **School Campus Pro (`₹45,000 / year` — unlimited students Classes 6–12):** Everything in Starter + custom school header & faculty verification ID on exported Practical Records & Certificates + teacher rubric pack.
 
-### Tier 2: B2B2C Student Exam Pass (**~20% of Revenue**)
-* **Freemium Hook:** 4 core labs + bilingual assistant free forever (drives word-of-mouth among students and teachers).
-* **Board Practical & Viva Pass (`₹149 / academic year` via UPI):** Unlocks all interactive simulators, unlimited Practical File exports, and 100+ NCERT viva mock questions for Class 9–12 students whose schools haven't bought Campus Pro yet.
+### Stream 2: Physical + Digital Hybrid "DIY Tool Kits" (**~35% of Revenue**)
+Schools without labs—and parents wanting hands-on practice at home—need physical apparatus at low cost. PrayogKaksh sells curated, safe, reusable **DIY Science Tool Kits** bundled with an in-app QR activation code (`PK-KIT-*`):
+* **Physics & Circuits DIY Tool Kit (`₹599` D2C / `₹449` bulk school price):** Mini breadboard, resistors, LEDs, battery holder, jumper wires, pendulum bob & twine, and meter scale — paired with QR access to animated Ohm's Law & Pendulum tutorials + certificate track.
+* **Chemistry Safe Indicators Kit (`₹399` D2C / `₹299` bulk school price):** Blue/Red litmus strips, turmeric indicator strips, dropper, test vials, citric acid & baking soda — paired with QR access to the Acids & Bases virtual bench & quiz.
+* **Why Kits + App Win Together:** Competitors only sell software (no physical touch) or hardware boxes (no guided bilingual animations/tutorials/certificates). Combining both increases Average Revenue Per User (ARPU) and locks out pure-play free apps.
 
-### Tier 3: District / CSR / Publisher Partnerships (**~5% Upside**)
+### Stream 3: District / CSR / Textbook Publisher Partnerships (**~10% Upside**)
 * **Samagra Shiksha / CSR / NGO Bundles (`₹30–₹50 / student / yr` at 5,000+ seats):** Turnkey offline Android tablet image preloaded with PrayogKaksh for government & Atal Tinkering Lab (ATL) schools.
-* **Practical Notebook Co-Branding:** QR code printed inside physical lab manuals unlocking the matching simulator (`₹15` wholesale license per printed manual).
+* **Practical Notebook Co-Branding:** QR code printed inside physical lab manuals unlocking the matching animated experiment & tutorial (`₹15` wholesale license per printed manual).
 
 ---
 
@@ -118,8 +121,9 @@ To make PrayogKaksh genuinely functional and demo-ready (not just slideware), we
 |---|---|---|---|
 | **Interactive Simulators** | Only 2 of 13 labs worked (`ohms-law`, `binary-converter`); 11 showed "Coming Soon" alerts. | Added **Simple Pendulum Simulator** (live SHM swing, Earth/Moon/Mars gravity, stopwatch, $L\text{ vs }T^2$ SVG graph, observation log) and **Acids, Bases & Indicators Virtual Bench** (7 solutions, 4 indicators, live SVG color reactions, pH readout). | [`app/lab/simple-pendulum.tsx`](app/lab/simple-pendulum.tsx), [`app/lab/acids-bases.tsx`](app/lab/acids-bases.tsx), [`src/data/mockLabs.ts`](src/data/mockLabs.ts), [`app/lab/[id].tsx`](app/lab/%5Bid%5D.tsx) |
 | **State & Progress Persistence** | Static `mockLabs` numbers; quiz scores & completions reset on navigation. | Built `LabProgressContext` backed by `AsyncStorage` tracking per-lab completion, quiz percentage scores, apparatus checklists, bookmarks, and observation entries across Home, My Learning, and Profile. | [`src/context/LabProgressContext.tsx`](src/context/LabProgressContext.tsx), [`app/_layout.tsx`](app/_layout.tsx), [`app/(tabs)/index.tsx`](app/(tabs)/index.tsx), [`app/(tabs)/learning.tsx`](app/(tabs)/learning.tsx) |
-| **Practical File Record Export** | Promised in text (`cert_desc`), no export existed. | Built `PracticalReportModal` summarizing verified student details, completed labs, quiz scores, and logged observations with native OS **Share / Export** for school submission. | [`src/components/PracticalReportModal.tsx`](src/components/PracticalReportModal.tsx) |
-| **B2B School Licensing Flow** | No institutional tier or activation path. | Added **School & Campus License Activation** (`PK-*` codes like `PK-CBSE-2026`) in Profile, unlocking verified Campus Pro branding on exported Practical Records. | [`app/(tabs)/profile.tsx`](app/(tabs)/profile.tsx), [`src/context/LabProgressContext.tsx`](src/context/LabProgressContext.tsx) |
+| **Practical Record & Completion Certificate** | Promised in text (`cert_desc`), no export or certificate existed. | Built `PracticalReportModal` with two tabs (**Practical Record** & **Certificate of Lab Completion**) summarizing student details, verification ID, scores, and logged readings with native OS **Share / Export**. | [`src/components/PracticalReportModal.tsx`](src/components/PracticalReportModal.tsx) |
+| **Step-by-Step Guided Tutorials** | Only a single theory paragraph in `lab/[id].tsx`. | Added a 4-step bilingual **Guided Tutorial** inside every experiment (`Procedure & Theory` tab) covering setup, calibration, animation, and assessment. | [`app/lab/[id].tsx`](app/lab/%5Bid%5D.tsx) |
+| **School, Subscription & Tool Kit Activation** | No institutional tier, subscription, or kit code path. | Added activation for School (`PK-CBSE-*`), Student Pro Subscription (`PK-PRO-*`), and DIY Tool Kit (`PK-KIT-*`) codes in Profile, unlocking verified records and certificates. | [`app/(tabs)/profile.tsx`](app/(tabs)/profile.tsx), [`src/context/LabProgressContext.tsx`](src/context/LabProgressContext.tsx) |
 
 ---
 

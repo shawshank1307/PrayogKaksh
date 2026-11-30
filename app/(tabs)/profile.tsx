@@ -743,12 +743,12 @@ export default function ProfileScreen() {
             <View style={styles.modalHeaderRow}>
               <View style={styles.modalHeaderTitleCol}>
                 <Text style={[styles.modalTitle, { color: theme.text, fontFamily: getFontFamily('bold', isHindi) }]}>
-                  {isHindi ? 'स्कूल / कैंपस लाइसेंस' : 'School & Campus License'}
+                  {isHindi ? 'स्कूल, सब्सक्रिप्शन या टूल किट कोड' : 'School, Subscription or Tool Kit Code'}
                 </Text>
                 <Text style={[styles.modalSubtitle, { color: theme.textSecondary, fontFamily: getFontFamily('regular', isHindi) }]}>
                   {isHindi
-                    ? 'प्रायोगिक रिपोर्ट सत्यापन हेतु स्कूल कोड (जैसे PK-CBSE-2026) दर्ज करें।'
-                    : 'Enter your institution code (e.g., PK-CBSE-2026) to unlock verified school practical records.'}
+                    ? 'अतिरिक्त प्रयोग, ट्यूटोरियल व प्रमाण-पत्र हेतु स्कूल (PK-CBSE-2026), सब्सक्रिप्शन (PK-PRO-2026) या टूल किट QR कोड (PK-KIT-01) दर्ज करें।'
+                    : 'Enter a School (PK-CBSE-2026), Subscription (PK-PRO-2026), or DIY Tool Kit code (PK-KIT-01) to unlock full labs & certificates.'}
                 </Text>
               </View>
             </View>

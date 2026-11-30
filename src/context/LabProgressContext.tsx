@@ -270,12 +270,15 @@ export function LabProgressProvider({ children }: { children: React.ReactNode })
     if (!clean.startsWith('PK-') || clean.length < 6) {
       return {
         success: false,
-        message: 'Invalid school license format. Use a code like PK-CBSE-2026 or PK-DEMO-PRO.',
+        message: 'Invalid code format. Use a School, Subscription, or Tool Kit code like PK-CBSE-2026, PK-PRO-2026, or PK-KIT-01.',
       };
     }
+    const isKit = clean.startsWith('PK-KIT-');
+    const isProSub = clean.startsWith('PK-PRO-');
+    const planLabel = isKit ? 'Tool Kit + Pro' : isProSub ? 'Student Pro' : 'Campus Pro';
     const nextLicense: SchoolLicenseState = {
       code: clean,
-      schoolName: schoolName?.trim() || 'Partner CBSE Science Campus',
+      schoolName: schoolName?.trim() || (isKit || isProSub ? 'PrayogKaksh Verified Learner' : 'Partner CBSE Science Campus'),
       plan: 'Campus Pro',
       teacherName: 'Verified Science Faculty',
       isActivated: true,
@@ -284,7 +287,7 @@ export function LabProgressProvider({ children }: { children: React.ReactNode })
     AsyncStorage.setItem(SCHOOL_LICENSE_STORAGE_KEY, JSON.stringify(nextLicense)).catch(() => {});
     return {
       success: true,
-      message: `Campus Pro activated for ${nextLicense.schoolName} (${clean}).`,
+      message: `${planLabel} activated (${clean}). Full experiments, tutorials & certificates unlocked.`,
     };
   };
 

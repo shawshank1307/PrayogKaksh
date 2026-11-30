@@ -513,6 +513,33 @@ export default function LabDetailScreen() {
             <Text style={[styles.theoryBody, { color: theme.textSecondary, fontFamily: getFontFamily('regular', isHindi) }]}>
               {lab.theory}
             </Text>
+
+            <View style={[styles.safetySection, { borderTopColor: theme.borderSubtle }]}>
+              <Text style={[styles.contentHeader, { color: theme.text, fontFamily: getFontFamily('bold', isHindi) }]}>
+                {isHindi ? 'चरणबद्ध ट्यूटोरियल (Step-by-Step Tutorial)' : 'Step-by-Step Guided Tutorial'}
+              </Text>
+              {(isHindi
+                ? [
+                    `1. उपकरण जाँच: "${lab.apparatus[0] || 'प्रमुख उपकरण'}" सहित सभी आवश्यक सामग्री एकत्र करें।`,
+                    '2. शून्य त्रुटि व सुरक्षा: सिम्युलेटर या किट उपयोग से पहले मापक पैमाने व सुरक्षा नियमों की पुष्टि करें।',
+                    '3. प्रयोग एवं एनीमेशन: मान बदलकर वास्तविक समय में एनीमेशन व परिणाम देखें और कम से कम 3 प्रेक्षण दर्ज करें।',
+                    '4. प्रश्नोत्तरी व प्रमाण-पत्र: नीचे दी गई प्रश्नोत्तरी पूर्ण करके प्रैक्टिकल रिकॉर्ड व प्रमाण-पत्र अनलॉक करें।',
+                  ]
+                : [
+                    `1. Apparatus Setup: Verify "${lab.apparatus[0] || 'primary lab apparatus'}" and complete the checklist before starting.`,
+                    '2. Safety & Calibration: Review zero-error and laboratory safety guidelines in the Apparatus tab.',
+                    '3. Run Animated Simulation: Vary input parameters, observe visual changes, and log at least 3 trial readings.',
+                    '4. Assessment & Certificate: Complete the knowledge check quiz to earn completion credit and export your certificate.',
+                  ]
+              ).map((step, idx) => (
+                <View key={idx} style={styles.bulletItem}>
+                  <View style={[styles.bulletDot, { backgroundColor: BrandColors.emerald }]} />
+                  <Text style={[styles.bulletText, { color: theme.textSecondary, fontFamily: getFontFamily('regular', isHindi) }]}>
+                    {step}
+                  </Text>
+                </View>
+              ))}
+            </View>
           </View>
         )}
 

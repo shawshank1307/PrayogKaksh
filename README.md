@@ -60,9 +60,10 @@ npx expo start --web
   - Interactive apparatus checklist with persistent completion tracking.
   - Step-by-step procedures, observation entries, and knowledge checks.
 
-### 📄 Practical File Export & School Licensing
-- **Export Practical File Record**: Shareable CBSE/NCERT-style practical assessment summary with student details, completed labs, quiz scores, verification ID, and logged observations.
-- **School / Campus License Activation**: Offline campus code activation (`PK-CBSE-2026`, `PK-DEMO-PRO`) in Profile for verified institutional reports.
+### 📄 Practical File Export, Certificates & Unlock Codes
+- **Practical File Record & Completion Certificate**: Switch between your verified **Practical Record Sheet** and **Certificate of Lab Completion** (`Certificate` tab in `PracticalReportModal`) and share/export via native OS Share.
+- **Step-by-Step Guided Tutorials**: Numbered bilingual tutorial steps inside every lab (`Procedure & Theory` tab) covering apparatus setup, safety, animated simulation, and assessment.
+- **School / Subscription / Tool Kit Activation**: Enter a School (`PK-CBSE-2026`), Subscription (`PK-PRO-2026`), or DIY Tool Kit (`PK-KIT-01`) code in Profile to unlock verified institutional records and expanded lab access.
 
 ### 🤖 PrayogKaksh Assistant (Bilingual Help Chatbot)
 - Floating assistant button on **Home**, **Explore**, **My Learning**, and **Profile** screens.
