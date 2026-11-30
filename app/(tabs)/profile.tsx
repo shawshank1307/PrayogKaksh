@@ -19,9 +19,11 @@ import { getLocalizedStudent } from '@/src/data/mockLabs';
 import { BrandColors } from '@/constants/Colors';
 import { ChatbotFab } from '@/src/components/ChatbotFab';
 import { ChatbotModal } from '@/src/components/ChatbotModal';
+import { PracticalReportModal } from '@/src/components/PracticalReportModal';
 import { useTheme } from '@/src/context/ThemeContext';
 import { useLanguage } from '@/src/context/LanguageContext';
 import { useAuth, getDisplayProfile } from '@/src/context/AuthContext';
+import { useLabProgress } from '@/src/context/LabProgressContext';
 import { getFontFamily } from '@/constants/Typography';
 
 export default function ProfileScreen() {
@@ -30,11 +32,16 @@ export default function ProfileScreen() {
   const { language, setLanguage, t } = useLanguage();
   const isHindi = language === 'hi';
   const { user, logout, updateProfile, resetToDefaultProfile } = useAuth();
+  const { schoolLicense, activateSchoolCode, getStats } = useLabProgress();
 
   const [offlineMode, setOfflineMode] = useState<boolean>(true);
   const [soundEffects, setSoundEffects] = useState<boolean>(true);
   const [labReminders, setLabReminders] = useState<boolean>(true);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  const [isLicenseModalVisible, setIsLicenseModalVisible] = useState(false);
+  const [licenseCodeInput, setLicenseCodeInput] = useState('PK-CBSE-2026');
+  const [schoolNameInput, setSchoolNameInput] = useState('');
 
   // Edit Profile Modal State
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
@@ -44,6 +51,7 @@ export default function ProfileScreen() {
   const [editRollNo, setEditRollNo] = useState('');
 
   const localizedStudent = getLocalizedStudent(language);
+  const stats = getStats(language);
   const displayProfile = getDisplayProfile(user, language);
   const studentName = displayProfile.name;
   const studentEmail = user?.email || 'student@prayogkaksh.app';
@@ -415,7 +423,7 @@ export default function ProfileScreen() {
             <View style={[styles.statBox, { backgroundColor: theme.card, borderColor: theme.border }]}>
               <Ionicons name="checkmark-done" size={22} color={theme.tint} />
               <Text style={[styles.statBigNum, { color: theme.text, fontFamily: getFontFamily('bold', false) }]}>
-                {localizedStudent.labsCompleted}
+                {stats.completedCount}
               </Text>
               <Text style={[styles.statLabel, { color: theme.textMuted, fontFamily: getFontFamily('regular', isHindi) }]}>
                 {t('completed_labs_label')}
@@ -435,7 +443,7 @@ export default function ProfileScreen() {
             <View style={[styles.statBox, { backgroundColor: theme.card, borderColor: theme.border }]}>
               <Ionicons name="ribbon" size={22} color={BrandColors.emerald} />
               <Text style={[styles.statBigNum, { color: theme.text, fontFamily: getFontFamily('bold', false) }]}>
-                {localizedStudent.averageScore}%
+                {stats.averageScore}%
               </Text>
               <Text style={[styles.statLabel, { color: theme.textMuted, fontFamily: getFontFamily('regular', isHindi) }]}>
                 {t('average_score_label')}
@@ -533,7 +541,37 @@ export default function ProfileScreen() {
           </Text>
 
           <View style={[styles.linksCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
-            <TouchableOpacity style={styles.linkRow} onPress={handleSupportPress}>
+            <TouchableOpacity style={styles.linkRow} onPress={() => setIsLicenseModalVisible(true)}>
+              <View style={styles.linkLeft}>
+                <Ionicons
+                  name={schoolLicense.isActivated ? 'shield-checkmark' : 'key-outline'}
+                  size={20}
+                  color={schoolLicense.isActivated ? BrandColors.emerald : theme.tint}
+                />
+                <Text style={[styles.linkText, { color: theme.text, fontFamily: getFontFamily('medium', isHindi) }]}>
+                  {schoolLicense.isActivated
+                    ? (isHindi ? `कैंपस प्रो सक्रिय (${schoolLicense.code})` : `Campus Pro Active (${schoolLicense.code})`)
+                    : (isHindi ? 'स्कूल / कैंपस लाइसेंस कोड दर्ज करें' : 'Activate School / Campus License')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={theme.textMuted} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.linkRow, { borderTopWidth: 1, borderTopColor: theme.borderSubtle }]}
+              onPress={() => setIsReportModalOpen(true)}>
+              <View style={styles.linkLeft}>
+                <Ionicons name="document-text-outline" size={20} color={theme.tint} />
+                <Text style={[styles.linkText, { color: theme.text, fontFamily: getFontFamily('medium', isHindi) }]}>
+                  {isHindi ? 'प्रैक्टिकल फाइल रिकॉर्ड निर्यात करें' : 'Export Practical File Record'}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={theme.textMuted} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.linkRow, { borderTopWidth: 1, borderTopColor: theme.borderSubtle }]}
+              onPress={handleSupportPress}>
               <View style={styles.linkLeft}>
                 <Ionicons name="help-circle-outline" size={20} color={theme.textSecondary} />
                 <Text style={[styles.linkText, { color: theme.text, fontFamily: getFontFamily('medium', isHindi) }]}>
@@ -691,6 +729,80 @@ export default function ProfileScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
+
+      {/* School / Campus License Modal */}
+      <Modal
+        visible={isLicenseModalVisible}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setIsLicenseModalVisible(false)}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.modalOverlay}>
+          <View style={[styles.modalContentCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+            <View style={styles.modalHeaderRow}>
+              <View style={styles.modalHeaderTitleCol}>
+                <Text style={[styles.modalTitle, { color: theme.text, fontFamily: getFontFamily('bold', isHindi) }]}>
+                  {isHindi ? 'स्कूल / कैंपस लाइसेंस' : 'School & Campus License'}
+                </Text>
+                <Text style={[styles.modalSubtitle, { color: theme.textSecondary, fontFamily: getFontFamily('regular', isHindi) }]}>
+                  {isHindi
+                    ? 'प्रायोगिक रिपोर्ट सत्यापन हेतु स्कूल कोड (जैसे PK-CBSE-2026) दर्ज करें।'
+                    : 'Enter your institution code (e.g., PK-CBSE-2026) to unlock verified school practical records.'}
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>
+                {isHindi ? 'लाइसेंस कोड' : 'License Code'}
+              </Text>
+              <TextInput
+                style={[styles.modalTextInput, { color: theme.text, borderColor: theme.border, backgroundColor: theme.cardAlt }]}
+                value={licenseCodeInput}
+                onChangeText={setLicenseCodeInput}
+                autoCapitalize="characters"
+                placeholder="PK-CBSE-2026"
+                placeholderTextColor={theme.textMuted}
+              />
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>
+                {isHindi ? 'विद्यालय का नाम' : 'School / Campus Name'}
+              </Text>
+              <TextInput
+                style={[styles.modalTextInput, { color: theme.text, borderColor: theme.border, backgroundColor: theme.cardAlt }]}
+                value={schoolNameInput}
+                onChangeText={setSchoolNameInput}
+                placeholder={studentCollege || 'Delhi Public Model School'}
+                placeholderTextColor={theme.textMuted}
+              />
+            </View>
+
+            <View style={styles.modalActionsCol}>
+              <TouchableOpacity
+                style={[styles.saveBtn, { backgroundColor: theme.primary }]}
+                onPress={() => {
+                  const res = activateSchoolCode(licenseCodeInput, schoolNameInput || studentCollege);
+                  Alert.alert(isHindi ? 'लाइसेंस स्थिति' : 'License Status', res.message);
+                  if (res.success) setIsLicenseModalVisible(false);
+                }}>
+                <Ionicons name="shield-checkmark" size={18} color={BrandColors.white} />
+                <Text style={[styles.saveBtnText, { fontFamily: getFontFamily('bold', isHindi) }]}>
+                  {isHindi ? 'लाइसेंस सक्रिय करें' : 'Activate Campus Pro'}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.cancelBtn} onPress={() => setIsLicenseModalVisible(false)}>
+                <Text style={[styles.cancelBtnText, { color: theme.textMuted }]}>{t('cancel')}</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* Practical File Record Modal */}
+      <PracticalReportModal visible={isReportModalOpen} onClose={() => setIsReportModalOpen(false)} />
 
       {/* Floating PrayogKaksh Assistant Trigger */}
       <ChatbotFab onPress={() => setIsChatbotOpen(true)} bottomOffset={16} />

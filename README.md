@@ -6,7 +6,9 @@
 [![Expo Router](https://img.shields.io/badge/Expo%20Router-v58-purple.svg)](https://docs.expo.dev/router/introduction/)
 [![Bilingual](https://img.shields.io/badge/Language-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-emerald.svg)](https://github.com/shawshank1307/PrayogKaksh)
 
-**PrayogKaksh** is an interactive, school-science virtual laboratory mobile application built with **React Native**, **Expo Router**, and **TypeScript**. Designed for secondary and higher secondary curriculums, PrayogKaksh empowers students to conduct hands-on experiments, observe real-time calculations, record findings, and test their understanding through quizzes — all in **English** and **हिन्दी (Hindi)**.
+**PrayogKaksh** is an interactive, school-science virtual laboratory mobile application built with **React Native**, **Expo Router**, and **TypeScript**. Designed for secondary and higher secondary curriculums, PrayogKaksh empowers students to conduct hands-on experiments, observe real-time calculations, record findings, export practical records, and test their understanding through quizzes — all offline in **English** and **हिन्दी (Hindi)**.
+
+> 📊 **Business & Product Case Study:** Read our full monetization, competitive positioning, B2B school licensing, and product engineering breakdown in **[`CASE_STUDY.md`](CASE_STUDY.md)**.
 
 ---
 
@@ -42,7 +44,12 @@ npx expo start --web
   - Real-time circuit schematic with interactive SVG rendering.
   - Interactive voltage ($V$) and resistance ($R$) sliders.
   - Live calculations ($I = V / R$) with animated ammeter needle deflection.
-  - Observation logging table for data recording and analysis.
+  - Observation logging table persisted to your Practical Journal.
+- **Simple Pendulum & Time Period Simulator (`/lab/simple-pendulum`)**:
+  - Real-time animated SHM pendulum with adjustable string length ($L$), bob mass ($m$), and gravity presets (Earth, Moon, Mars).
+  - Live stopwatch + oscillation counter + automated $L\text{ vs }T^2$ SVG graph.
+- **Acids, Bases & Indicators Virtual Bench (`/lab/acids-bases`)**:
+  - Interactive SVG beaker & indicator strip/dropper bench testing 7 school solutions against Blue/Red Litmus, Turmeric Paper, and Phenolphthalein with live pH readouts.
 - **8-Bit Binary Converter (`/lab/binary-converter`)**:
   - Interactive switchboard with 8 toggleable bits ($2^7$ to $2^0$).
   - Step-by-step successive division by 2 table with remainder tracing.
@@ -50,8 +57,12 @@ npx expo start --web
   - Built-in binary challenge game mode.
 - **Curriculum-Aligned Practical Labs (`/lab/[id]`)**:
   - Subject coverage spanning **Physics**, **Chemistry**, **Biology**, and **Mathematics**.
-  - Interactive apparatus checklist with completion indicators.
-  - Step-by-step procedures, observation entries, and conclusion summaries.
+  - Interactive apparatus checklist with persistent completion tracking.
+  - Step-by-step procedures, observation entries, and knowledge checks.
+
+### 📄 Practical File Export & School Licensing
+- **Export Practical File Record**: Shareable CBSE/NCERT-style practical assessment summary with student details, completed labs, quiz scores, verification ID, and logged observations.
+- **School / Campus License Activation**: Offline campus code activation (`PK-CBSE-2026`, `PK-DEMO-PRO`) in Profile for verified institutional reports.
 
 ### 🤖 PrayogKaksh Assistant (Bilingual Help Chatbot)
 - Floating assistant button on **Home**, **Explore**, **My Learning**, and **Profile** screens.

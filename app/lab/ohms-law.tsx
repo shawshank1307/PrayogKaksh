@@ -18,6 +18,7 @@ import { ChatbotFab } from '@/src/components/ChatbotFab';
 import { ChatbotModal } from '@/src/components/ChatbotModal';
 import { useTheme } from '@/src/context/ThemeContext';
 import { useLanguage } from '@/src/context/LanguageContext';
+import { useLabProgress } from '@/src/context/LabProgressContext';
 import { getFontFamily } from '@/constants/Typography';
 
 interface ObservationRecord {
@@ -33,8 +34,14 @@ export default function OhmsLawScreen() {
   const { theme, isDark } = useTheme();
   const { t, language } = useLanguage();
   const isHindi = language === 'hi';
+  const { markLabAccessed, recordObservation, recordQuizResult } = useLabProgress();
   const observationCounter = useRef(10);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+
+  React.useEffect(() => {
+    markLabAccessed('ohms-law');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // State for Voltage (V) and Resistance (Ω)
   const [voltage, setVoltage] = useState<number>(5.0); // Volts
@@ -125,14 +132,18 @@ export default function OhmsLawScreen() {
 
   const handleLogObservation = () => {
     observationCounter.current += 1;
+    const v = Math.round(voltage * 10) / 10;
+    const c = Math.round(currentMa * 10) / 10;
+    const p = Math.round(powerMw * 10) / 10;
     const newRecord: ObservationRecord = {
       id: observationCounter.current,
-      voltage: Math.round(voltage * 10) / 10,
+      voltage: v,
       resistance,
-      currentMa: Math.round(currentMa * 10) / 10,
-      powerMw: Math.round(powerMw * 10) / 10,
+      currentMa: c,
+      powerMw: p,
     };
     setObservations((prev) => [newRecord, ...prev.slice(0, 7)]);
+    recordObservation('ohms-law', `V=${v}V, R=${resistance}Ω → I=${c}mA, P=${p}mW`);
   };
 
   const clearObservations = () => {
@@ -500,7 +511,10 @@ export default function OhmsLawScreen() {
         </View>
 
         {/* Interactive Knowledge Check Quiz */}
-        <ExperimentKnowledgeCheck questions={ohmsQuizQuestions} />
+        <ExperimentKnowledgeCheck
+          questions={ohmsQuizQuestions}
+          onComplete={(score) => recordQuizResult('ohms-law', score, ohmsQuizQuestions.length)}
+        />
       </ScrollView>
 
       {/* Floating PrayogKaksh Assistant Trigger */}

@@ -18,6 +18,7 @@ import { ChatbotModal } from '@/src/components/ChatbotModal';
 import { ExperimentKnowledgeCheck, QuizQuestion } from '@/src/components/ExperimentKnowledgeCheck';
 import { useTheme } from '@/src/context/ThemeContext';
 import { useLanguage } from '@/src/context/LanguageContext';
+import { useLabProgress } from '@/src/context/LabProgressContext';
 import { getFontFamily } from '@/constants/Typography';
 
 interface DivisionStep {
@@ -74,7 +75,13 @@ export default function BinaryConverterScreen() {
   const { theme, isDark } = useTheme();
   const { t, language } = useLanguage();
   const isHindi = language === 'hi';
+  const { markLabAccessed, recordObservation, recordQuizResult } = useLabProgress();
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+
+  React.useEffect(() => {
+    markLabAccessed('binary-converter');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // State
   const [inputText, setInputText] = useState<string>('42');
@@ -185,6 +192,7 @@ export default function BinaryConverterScreen() {
       if (newDec === targetNumber) {
         setQuizFeedback(t('quiz_success', { number: targetNumber }));
         setQuizScore((prev) => prev + 1);
+        recordObservation('binary-converter', `Decimal ${targetNumber} = Binary ${updated.join('')}`);
       } else {
         setQuizFeedback(null);
       }
@@ -490,7 +498,10 @@ export default function BinaryConverterScreen() {
         </View>
 
         {/* Knowledge Check Quiz */}
-        <ExperimentKnowledgeCheck questions={getBinaryQuizQuestions(isHindi)} />
+        <ExperimentKnowledgeCheck
+          questions={getBinaryQuizQuestions(isHindi)}
+          onComplete={(score) => recordQuizResult('binary-converter', score, 3)}
+        />
       </ScrollView>
 
       {/* Floating PrayogKaksh Assistant Trigger */}

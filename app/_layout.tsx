@@ -21,6 +21,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LanguageProvider } from '@/src/context/LanguageContext';
 import { ThemeProvider, useTheme } from '@/src/context/ThemeContext';
 import { AuthProvider } from '@/src/context/AuthContext';
+import { LabProgressProvider } from '@/src/context/LabProgressContext';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -68,7 +69,9 @@ export default function RootLayout() {
       <LanguageProvider>
         <ThemeProvider>
           <AuthProvider>
-            <RootLayoutNav />
+            <LabProgressProvider>
+              <RootLayoutNav />
+            </LabProgressProvider>
           </AuthProvider>
         </ThemeProvider>
       </LanguageProvider>
@@ -94,6 +97,20 @@ function RootLayoutNav() {
         />
         <Stack.Screen
           name="lab/binary-converter"
+          options={{
+            headerShown: false,
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="lab/simple-pendulum"
+          options={{
+            headerShown: false,
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="lab/acids-bases"
           options={{
             headerShown: false,
             animation: 'slide_from_right',

@@ -12,7 +12,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import {
   getLocalizedLabs,
-  getLocalizedProgress,
   getLocalizedStudent,
 } from '@/src/data/mockLabs';
 import { BrandColors } from '@/constants/Colors';
@@ -23,6 +22,7 @@ import { ChatbotModal } from '@/src/components/ChatbotModal';
 import { ChatbotFab } from '@/src/components/ChatbotFab';
 import { useTheme } from '@/src/context/ThemeContext';
 import { useLanguage } from '@/src/context/LanguageContext';
+import { useLabProgress } from '@/src/context/LabProgressContext';
 import { getFontFamily } from '@/constants/Typography';
 
 export default function HomeScreen() {
@@ -36,16 +36,22 @@ export default function HomeScreen() {
   >('all');
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
+  const { getMergedProgressList, getStats } = useLabProgress();
+
   const allLabs = getLocalizedLabs(language);
-  const progressList = getLocalizedProgress(language);
-  const student = getLocalizedStudent(language);
+  const progressList = getMergedProgressList(language);
+  const stats = getStats(language);
+  const student = {
+    ...getLocalizedStudent(language),
+    averageScore: stats.averageScore,
+  };
 
   const physicsCount = useMemo(() => allLabs.filter((l) => l.category === 'Physics').length, [allLabs]);
   const chemistryCount = useMemo(() => allLabs.filter((l) => l.category === 'Chemistry').length, [allLabs]);
   const biologyCount = useMemo(() => allLabs.filter((l) => l.category === 'Biology').length, [allLabs]);
   const mathCount = useMemo(() => allLabs.filter((l) => l.category === 'Mathematics').length, [allLabs]);
 
-  const completedCount = progressList.filter((p) => p.status === 'completed').length;
+  const completedCount = stats.completedCount;
   const continueLab = progressList.find((p) => p.status === 'in-progress');
 
   const filteredLabs = useMemo(() => {

@@ -19,6 +19,7 @@ import { ChatbotFab } from '@/src/components/ChatbotFab';
 import { ChatbotModal } from '@/src/components/ChatbotModal';
 import { useTheme } from '@/src/context/ThemeContext';
 import { useLanguage } from '@/src/context/LanguageContext';
+import { useLabProgress } from '@/src/context/LabProgressContext';
 import { getFontFamily } from '@/constants/Typography';
 
 const OBSOLETE_EXPERIMENT_IDS = ['sorting-algorithms', 'logic-gates', 'op-amp'];
@@ -112,10 +113,14 @@ export default function LabDetailScreen() {
   const { t, language } = useLanguage();
   const isHindi = language === 'hi';
   const { id } = useLocalSearchParams<{ id: string }>();
+  const {
+    records,
+    toggleBookmark,
+    toggleApparatus,
+    recordQuizResult,
+    markLabCompleted,
+  } = useLabProgress();
   const [activeTab, setActiveTab] = useState<'overview' | 'apparatus' | 'procedure' | 'quiz'>('overview');
-  const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
-  const [checkedApparatus, setCheckedApparatus] = useState<Record<number, boolean>>({});
-  const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
   // Check if route ID points to an obsolete college or CS experiment
@@ -124,16 +129,16 @@ export default function LabDetailScreen() {
   // Find lab from localized school catalog
   const foundLab = getLocalizedLab(id as string, language);
   const labId = foundLab?.id || (id as string) || '';
+  const labRecord = records[labId];
+  const isBookmarked = labRecord?.bookmarked ?? false;
+  const isCompleted = labRecord?.status === 'completed';
 
   const toggleApparatusCheck = (idx: number) => {
-    setCheckedApparatus((prev) => ({
-      ...prev,
-      [idx]: !prev[idx],
-    }));
+    toggleApparatus(labId, idx);
   };
 
   const handleMarkCompleted = () => {
-    setIsCompleted(true);
+    markLabCompleted(labId);
     Alert.alert(
       isHindi ? 'अभिनंदन!' : 'Congratulations!',
       isHindi
@@ -256,6 +261,10 @@ export default function LabDetailScreen() {
       router.push('/lab/ohms-law' as any);
     } else if (lab.id === 'binary-converter') {
       router.push('/lab/binary-converter' as any);
+    } else if (lab.id === 'simple-pendulum') {
+      router.push('/lab/simple-pendulum' as any);
+    } else if (lab.id === 'acids-bases') {
+      router.push('/lab/acids-bases' as any);
     } else {
       Alert.alert(
         t('staging_alert_title'),
@@ -298,7 +307,7 @@ export default function LabDetailScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.bookmarkBtn}
-            onPress={() => setIsBookmarked(!isBookmarked)}>
+            onPress={() => toggleBookmark(labId)}>
             <Ionicons
               name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
               size={22}
@@ -445,7 +454,7 @@ export default function LabDetailScreen() {
             </View>
 
             {lab.apparatus.map((app, idx) => {
-              const isChecked = !!checkedApparatus[idx];
+              const isChecked = (labRecord?.checkedApparatus || []).includes(idx);
               return (
                 <TouchableOpacity
                   key={idx}
@@ -508,7 +517,10 @@ export default function LabDetailScreen() {
         )}
 
         {activeTab === 'quiz' && (
-          <ExperimentKnowledgeCheck questions={labQuizQuestions} />
+          <ExperimentKnowledgeCheck
+            questions={labQuizQuestions}
+            onComplete={(score) => recordQuizResult(labId, score, labQuizQuestions.length)}
+          />
         )}
 
         {/* Primary CTA */}

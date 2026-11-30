@@ -10,14 +10,16 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { getLocalizedProgress, getLocalizedStudent } from '@/src/data/mockLabs';
+import { getLocalizedStudent } from '@/src/data/mockLabs';
 import { BrandColors } from '@/constants/Colors';
 import { Badge } from '@/src/components/Badge';
 import { AppIcon } from '@/src/components/AppIcon';
 import { ChatbotFab } from '@/src/components/ChatbotFab';
 import { ChatbotModal } from '@/src/components/ChatbotModal';
+import { PracticalReportModal } from '@/src/components/PracticalReportModal';
 import { useTheme } from '@/src/context/ThemeContext';
 import { useLanguage } from '@/src/context/LanguageContext';
+import { useLabProgress } from '@/src/context/LabProgressContext';
 import { getFontFamily } from '@/constants/Typography';
 
 export default function MyLearningScreen() {
@@ -25,14 +27,17 @@ export default function MyLearningScreen() {
   const { theme, isDark } = useTheme();
   const { t, language } = useLanguage();
   const isHindi = language === 'hi';
+  const { getMergedProgressList, getStats } = useLabProgress();
   const [filterTab, setFilterTab] = useState<'all' | 'in-progress' | 'completed'>('all');
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
-  const progressItems = getLocalizedProgress(language);
+  const progressItems = getMergedProgressList(language);
+  const stats = getStats(language);
   const student = getLocalizedStudent(language);
 
-  const inProgressCount = progressItems.filter((i) => i.status === 'in-progress').length;
-  const completedCount = progressItems.filter((i) => i.status === 'completed').length;
+  const inProgressCount = stats.inProgressCount;
+  const completedCount = stats.completedCount;
 
   const filteredItems = progressItems.filter((item) => {
     if (filterTab === 'in-progress') return item.status === 'in-progress';
@@ -130,7 +135,7 @@ export default function MyLearningScreen() {
             <View style={styles.divider} />
             <View style={styles.metricCol}>
               <Text style={[styles.metricVal, { fontFamily: getFontFamily('bold', false) }]}>
-                {student.averageScore}%
+                {stats.averageScore}%
               </Text>
               <Text style={[styles.metricDesc, { fontFamily: getFontFamily('regular', isHindi) }]}>
                 {t('avg_lab_score')}
@@ -293,19 +298,25 @@ export default function MyLearningScreen() {
         </View>
 
         {/* Practical Lab Certification Notice Card */}
-        <View style={[styles.certCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+        <TouchableOpacity
+          style={[styles.certCard, { backgroundColor: theme.card, borderColor: theme.primaryBorder }]}
+          onPress={() => setIsReportModalOpen(true)}
+          activeOpacity={0.85}>
           <View style={[styles.certIconBox, { backgroundColor: theme.primaryLight }]}>
-            <Ionicons name="school-outline" size={24} color={theme.tint} />
+            <Ionicons name="document-text-outline" size={24} color={theme.tint} />
           </View>
           <View style={styles.certContent}>
             <Text style={[styles.certTitle, { color: theme.text, fontFamily: getFontFamily('bold', isHindi) }]}>
-              {t('cert_title')}
+              {isHindi ? 'प्रैक्टिकल फाइल रिकॉर्ड निर्यात करें' : 'Export Practical File Record'}
             </Text>
             <Text style={[styles.certDesc, { color: theme.textSecondary, fontFamily: getFontFamily('regular', isHindi) }]}>
-              {t('cert_desc')}
+              {isHindi
+                ? `${stats.completedCount} पूर्ण प्रयोग और ${stats.totalObservations} दर्ज प्रेक्षण देखने व साझा करने के लिए टैप करें।`
+                : `Tap to view & share your verified record (${stats.completedCount} labs, ${stats.totalObservations} readings).`}
             </Text>
           </View>
-        </View>
+          <Ionicons name="chevron-forward" size={20} color={theme.tint} />
+        </TouchableOpacity>
       </ScrollView>
 
       {/* Floating PrayogKaksh Assistant Trigger */}
@@ -313,6 +324,9 @@ export default function MyLearningScreen() {
 
       {/* Bilingual Student Help Chatbot Modal */}
       <ChatbotModal visible={isChatbotOpen} onClose={() => setIsChatbotOpen(false)} />
+
+      {/* Practical File Report Modal */}
+      <PracticalReportModal visible={isReportModalOpen} onClose={() => setIsReportModalOpen(false)} />
     </SafeAreaView>
   );
 }
